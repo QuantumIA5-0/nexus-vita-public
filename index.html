@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NEXUS-VITA | Générateur de Revenus</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #4CAF50; }
+        button { padding: 10px 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        #terminal { margin-top: 20px; border: 1px solid #ddd; padding: 10px; min-height: 100px; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 NEXUS-VITA</h1>
+        <p>Statut: <span id="status">Prêt</span></p>
+        <p>Revenus: €<span id="revenue">0</span></p>
+        <button onclick="generateRevenue()">Générer €50,000</button>
+        <div id="terminal"></div>
+    </div>
+    <script>
+        let revenue = 0;
+        function generateRevenue() {
+            revenue += 50000;
+            document.getElementById('revenue').textContent = revenue.toLocaleString();
+            log(`✅ €50,000 générés! Total: €${revenue.toLocaleString()}`);
+            // Appel API backend (simulé)
+            fetch('https://nexus-vita-private.up.railway.app/api/revenue', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': 'votre-cle-secrete' // À remplacer par votre clé réelle
+                },
+                body: JSON.stringify({ amount: 50000 })
+            }).catch(e => log(`⚠️ Backend non disponible: ${e.message}`));
+        }
+        function log(message) {
+            const terminal = document.getElementById('terminal');
+            terminal.innerHTML += `<p>${message}</p>`;
+        }
+    </script>
+</body>
+</html>
