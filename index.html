@@ -25,8 +25,9 @@
             revenue += 50000;
             document.getElementById('revenue').textContent = revenue.toLocaleString();
             log(`✅ €50,000 générés! Total: €${revenue.toLocaleString()}`);
-            // Appel API backend (simulé)
-            fetch('https://nexus-vita-private.up.railway.app/api/revenue', {
+            // Appel API backend (simulé) 
+            // J'ai remplacé l'ancien url, par le vraie url du back end
+            fetch('https://nexus-vita-private-production.up.railway.app/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
